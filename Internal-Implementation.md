@@ -6,6 +6,17 @@ It is better to read [Numo Wiki](https://github.com/ruby-numo/numo-narray/wiki),
 
 `ndloop` is probably most importance concept of Numo.
 
+Imagine that Element-wise addition of two N-dimensional arrays.
+
+Typically, each implementation like `ext/cumo/narray/gen/tmpl/binary.c` supports only one-dimensional computation.
+
+To apply this one-dimensional computation to N-dimensional arrays, ndloop does:
+
+1. Extract memories for the most inner one-dimension.
+2. Apply the each implementation for the most inner one-dimension (called user loop).
+3. Repeat the above for all N-1 dimensions.
+
+
 
 TODO: `ndloop` is a bottleneck to improve performance especially in Cumo. We are [planning to stop using ndloop](https://github.com/sonots/cumo/issues/105), but it is tough work and not yet done.
 
