@@ -16,7 +16,7 @@ as erb variables.
 
 [cogen.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/cogen.rb) is a ruby script to generate C source codes of various dtypes from ERB templates. [erbpp2.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/erbpp2.rb) is a library for it.
 
-[gen/spec.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/spec.rb) is a configuration file for the cogen.rb. This config file describes which template files under [tmpl](https://github.com/sonots/cumo/tree/master/ext/cumo/narray/gen/tmpl) directory should be read to generate C source codes.
+[gen/spec.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/spec.rb) is a configuration file for the cogen.rb. This config file describes which template files under [tmpl](https://github.com/sonots/cumo/tree/master/ext/cumo/narray/gen/tmpl) directory should be read to generate C source codes. You need to modify `gen/spec.rb` when you add a new routine method.
 
 [def/{dtype}.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/def/sfloat.rb) is also a configuration file, and it defines parameters for each dtype.
 
