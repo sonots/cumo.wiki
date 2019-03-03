@@ -2,7 +2,25 @@ Cumo started from a fork of [Numo](https://github.com/ruby-numo/numo-narray).
 So, this design document basically describes how Numo is implemented.
 It is better to read [Numo Wiki](https://github.com/ruby-numo/numo-narray/wiki), too.
 
-# ndloop
+# How Numo supports multiple dtypes
+
+Numo uses `ERB` to templatize codes. In each implementation like `ext/cumo/narray/gen/tmpl/binary.c`, you can use
+
+* dtype
+* c_func
+* c_iter
+* type_name
+* etc, etc
+
+as erb variables.
+
+[cogen.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/cogen.rb) is a ruby script to generate C source codes of various dtypes from ERB templates. [erbpp2.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/erbpp2.rb) is a library for it.
+
+[gen/spec.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/spec.rb) is a configuration file for the cogen.rb. This config file describes which template files under [tmpl](https://github.com/sonots/cumo/tree/master/ext/cumo/narray/gen/tmpl) directory should be read to generate C source codes.
+
+[def/{dtype}.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/def/sfloat.rb) is also a configuration file, and it defines parameters for each dtype.
+
+# NDLOOP
 
 `ndloop` is probably most importance concept of Numo.
 
