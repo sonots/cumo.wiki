@@ -18,7 +18,7 @@ as erb variables.
 
 [gen/spec.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/spec.rb) is a configuration file for the cogen.rb. This config file describes which template files under [tmpl](https://github.com/sonots/cumo/tree/master/ext/cumo/narray/gen/tmpl) directory should be read to generate C source codes. You need to modify `gen/spec.rb` when you add a new routine method.
 
-[def/{dtype}.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/def/sfloat.rb) is also a configuration file, and it defines parameters for each dtype.
+def/{dtype}.rb such as [def/dfloat.rb](https://github.com/sonots/cumo/blob/master/ext/cumo/narray/gen/def/sfloat.rb) is also a configuration file, and it defines parameters for each dtype.
 
 # NDLOOP
 
